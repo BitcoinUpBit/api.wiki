@@ -1,5 +1,3 @@
-###CoinGecko
-
 ### Introduction
 
 This document covers API endpoint details needed for integration of cryptocurrency exchanges, lending/borrowing platforms, as well as yield farms on CoinGecko. 
