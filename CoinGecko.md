@@ -26,7 +26,7 @@ The /pairs endpoint provides a summary on cryptoasset trading pairs available on
 
 For example, for QMALL_UAH:
 
-```javascript
+```java
   [
     {
         "ticker_id": "QMALL_UAH",
