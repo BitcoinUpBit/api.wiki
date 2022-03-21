@@ -1,3 +1,4 @@
+
 ### Introduction
 
 This document covers API endpoint details needed for integration of cryptocurrency exchanges, lending/borrowing platforms, as well as yield farms on CoinGecko. 
@@ -16,13 +17,16 @@ For CoinGecko Integration:
 | 4. | /historical | Historical trade data for any given trading pair. |
 
 
-**Endpoint 1 - /pairs (Overview)**
+### Endpoint 1 - /pairs (Overview)
 <details  open>
 <summary>
 The /pairs endpoint provides a summary on cryptoasset trading pairs available on the exchange. 
 </summary>
 
-For example, for QMALL_UAH:
+```java
+GET /api/gck/v1/pairs
+```
+Example responce:
 
 ```java
   [
@@ -45,12 +49,16 @@ Endpoint response description:
 </details>
 
 
-**Endpoint 2 - /tickers (Market Info)**
+### Endpoint 2 - /tickers (Market Info)
 <details  open>
 <summary>
 The /tickers endpoint provides 24-hour pricing and volume information on each market pair available on an exchange.
 </summary>
 
+```java
+GET /api/gck/v1/tickers
+```
+Example responce:
 ```java
 [
 {
@@ -85,11 +93,15 @@ Endpoint response description:
 </details>
 
  
-**Endpoint 3 - /orderbook (Order book depth details)**
+### Endpoint 3 - /orderbook (Order book depth details)
 <details  open>
 <summary>
 The /orderbook/ticker_id endpoint is to provide order book information with at least depth = 100 (50 each side) returned for a given market pair/ticker. 
 </summary>
+
+```java
+GET /api/gck/v1/orderbook
+```
 
 Endpoint parameters:
 |Name|Type|Status|Description|
@@ -99,10 +111,10 @@ Endpoint parameters:
 
  
 Example query:
- ```java
+```java
 .../orderbook/BTC_ETH?depth=200
 ```
-
+Example responce:
 ```java
 {  
    "ticker_id": "BTC_ETH",
@@ -129,6 +141,7 @@ Example query:
    ]
 }
 ``` 
+
 Order book response descriptions:
 | Name | Data Type | Category | Description |
 | ------ | ------ | ------ | ------ |
@@ -139,11 +152,15 @@ Order book response descriptions:
 </details>
 
 
-**Endpoint 4 - /historical_trades (Historical Data)**
+### Endpoint 4 - /historical_trades (Historical Data)
 <details  open>
 <summary>
 The /historical_trades/ticker_id is used to return data on historical completed trades for a given market pair.
 </summary>
+
+```java
+GET /api/gck/v1/historical_trades
+```
 
 Endpoint parameters:
 |Name| Data Type |Category|Description|
@@ -157,8 +174,9 @@ Endpoint parameters:
  
 Example query: 
 ```java
-.../api/historical_trades/BTC_ETH?limit=10
+.../historical_trades/BTC_ETH?limit=10
 ```
+Example responce:
 ```java
 "buy": [  
    {        
